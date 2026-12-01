@@ -4,10 +4,11 @@ this file lists and separates the files/directories owned and maintained by each
 saam:
 	/docs/srs/
 	/docs/us/reporter/
-
+	/docs/arch/
 
 zahra:
 	/docs/class-diagram/
+	/docs/data-model/
 
 sajad:
 	/docs/activity-diagram/
