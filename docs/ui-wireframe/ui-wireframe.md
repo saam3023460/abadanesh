@@ -1,7 +1,6 @@
 # UI Wireframe: Abadanesh
 
 > Draft. The app is a web application that also works on phones (confirmed by the team).
-> Scope: Release 1 only. Admin screens are not included (under discussion).
 
 **How to read this document**
 
@@ -231,12 +230,3 @@ The status history screen is not part of Release 1, so there is no screen for it
 5. The Coordinator sees a success message. The Reporter sees the new status on R3 and R5.
 
 **Error case: the SMS cannot be sent.** The new status is still saved, and the Coordinator sees "Status updated, but the SMS was not sent."
-
-## 5. Open questions
-
-- Web app assumption: confirmed by the team.
-- Required fields: category (C3) and reason (C4) are confirmed as required. Title and description on R4 are assumptions to confirm.
-- "Every user is a Reporter": under discussion. If staff can also report, add "New Report" to the staff menu.
-- Status names must match between the user stories and the class diagram (Zahra will comment in the user stories section).
-- Admin screens: to be added after Sajad's decision (under discussion).
-- US-16 (status history) moves out of Release 1 (confirmed by the team), so this document has no history screen.
