@@ -35,14 +35,14 @@ Arrows that lead back to an earlier screen (for example R4 to R3) are the return
 
 ## 2. Reporter screens
 
-### R1: Sign in with phone number (US-05)
+### R1: Sign in with email address (US-05)
 
 ```
 +------------------------------------+
 |  Abadanesh                         |
 |                                    |
-|  Phone number *                    |
-|  [ 09_________ ]                   |
+|  email address *                    |
+|  [ _________ ]                   |
 |                                    |
 |  [ Send code ]                     |
 +------------------------------------+
@@ -50,7 +50,7 @@ Arrows that lead back to an earlier screen (for example R4 to R3) are the return
 
 | Sees | Enters | Response |
 |------|--------|----------|
-| Phone number form | Phone number | Goes to R2 and a code is sent by SMS |
+| email address form | email address | Goes to R2 and a code is sent by SMS |
 
 ### R2: Enter the code (US-05)
 
