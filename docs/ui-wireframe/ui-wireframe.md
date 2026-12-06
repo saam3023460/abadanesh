@@ -49,7 +49,7 @@ Arrows that lead back to an earlier screen (for example R4 to R3) are the return
 
 | Sees | Enters | Response |
 |------|--------|----------|
-| email address form | email address | Goes to R2 and a code is sent by SMS |
+| email address form | email address | Goes to R2 and a code is sent by email |
 
 ### R2: Enter the code (US-05)
 
@@ -132,7 +132,7 @@ Arrows that lead back to an earlier screen (for example R4 to R3) are the return
 
 | Sees | Enters | Response |
 |------|--------|----------|
-| Report information and status | Chooses Confirm or Reopen | Confirm: the status becomes Closed. Reopen: the report is opened again. In both cases an SMS about the status change is sent (US-23) |
+| Report information and status | Chooses Confirm or Reopen | Confirm: the status becomes Closed. Reopen: the report is opened again. In both cases an email about the status change is sent (US-23) |
 
 ## 3. Coordinator screens
 
@@ -200,7 +200,7 @@ Arrows that lead back to an earlier screen (for example R4 to R3) are the return
 
 | Sees | Enters | Response |
 |------|--------|----------|
-| All information about the report | Structured location, category, new status | Save: the changes are stored and a confirmation is shown (an error appears if the category is missing). Update status: the status is saved and an SMS is sent to the Reporter |
+| All information about the report | Structured location, category, new status | Save: the changes are stored and a confirmation is shown (an error appears if the category is missing). Update status: the status is saved and an email is sent to the Reporter |
 
 ### C4: Reject or close a report (US-15)
 
@@ -217,7 +217,7 @@ Arrows that lead back to an earlier screen (for example R4 to R3) are the return
 
 | Sees | Enters | Response |
 |------|--------|----------|
-| A reason box | The reason for rejecting or closing | The reason is saved, the status changes, and an SMS is sent to the Reporter. Without a reason, an error is shown and nothing changes |
+| A reason box | The reason for rejecting or closing | The reason is saved, the status changes, and an email is sent to the Reporter. Without a reason, an error is shown and nothing changes |
 
 The status history screen is not part of Release 1, so there is no screen for it.
 
@@ -226,7 +226,7 @@ The status history screen is not part of Release 1, so there is no screen for it
 1. The Coordinator signs in on C1 and sees the list on C2.
 2. The Coordinator taps a report and C3 opens.
 3. The Coordinator selects the new status "In Progress" and taps "Update status".
-4. The system saves the new status and sends an SMS to the Reporter.
+4. The system saves the new status and sends an email to the Reporter.
 5. The Coordinator sees a success message. The Reporter sees the new status on R3 and R5.
 
-**Error case: the SMS cannot be sent.** The new status is still saved, and the Coordinator sees "Status updated, but the SMS was not sent."
+**Error case: the email cannot be sent.** The new status is still saved, and the Coordinator sees "Status updated, but the email was not sent."
