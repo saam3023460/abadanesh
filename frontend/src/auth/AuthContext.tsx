@@ -1,30 +1,30 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-import { getMe, login as apiLogin, type User } from "../api/auth";
+import { useEffect, useState, type ReactNode } from "react";import { getMe, login as apiLogin, type User } from "../api/auth";
 import { clearToken, getToken, setToken } from "./tokenStorage";
-
-interface AuthContextValue {
-  user: User | null;
-  loading: boolean; // true while we check an existing token
-  login: (username: string, password: string) => Promise<void>;
-  logout: () => void;
-}
-
-const AuthContext = createContext<AuthContextValue | undefined>(undefined);
+import { AuthContext } from "./context";
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(() => Boolean(getToken()));
 
-  // On page load: if a token is stored, try to restore the session
   useEffect(() => {
-    if (!getToken()) {
-      setLoading(false);
-      return;
-    }
+    if (!getToken()) return;
+
+    let cancelled = false;
+
     getMe()
-      .then(setUser)
-      .catch(() => clearToken()) // token expired or invalid
-      .finally(() => setLoading(false));
+      .then((userData) => {
+        if (!cancelled) setUser(userData);
+      })
+      .catch(() => {
+        if (!cancelled) clearToken();
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   async function login(username: string, password: string) {
@@ -43,10 +43,4 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       {children}
     </AuthContext.Provider>
   );
-}
-
-export function useAuth(): AuthContextValue {
-  const ctx = useContext(AuthContext);
-  if (!ctx) throw new Error("useAuth must be used inside <AuthProvider>");
-  return ctx;
 }

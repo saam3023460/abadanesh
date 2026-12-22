@@ -1,6 +1,5 @@
-
 import { useState, type FormEvent } from "react";import { useNavigate } from "react-router-dom";
-import { useAuth } from "../auth/AuthContext";
+import { useAuth } from "../auth/useAuth";
 import "./LoginPage.css";
 
 export default function LoginPage() {
@@ -20,15 +19,26 @@ export default function LoginPage() {
     try {
       await login(username.trim(), password);
       navigate("/", { replace: true });
-    } catch (err: any) {
-      const detail = err?.response?.data?.detail;
-      if (typeof detail === "string") {
-        setError(detail);
-      } else if (Array.isArray(detail) && detail[0]?.msg) {
-        setError(detail[0].msg);
-      } else {
-        setError("نام کاربری یا رمز عبور اشتباه است.");
+    } catch (err: unknown) {
+      let message = "نام کاربری یا رمز عبور اشتباه است.";
+
+      if (typeof err === "object" && err !== null && "response" in err) {
+        const response = (err as { response?: { data?: { detail?: unknown } } }).response;
+        const detail = response?.data?.detail;
+
+        if (typeof detail === "string") {
+          message = detail;
+        } else if (Array.isArray(detail) && detail.length > 0) {
+          const first = detail[0] as { msg?: unknown };
+          if (typeof first?.msg === "string") {
+            message = first.msg;
+          }
+        }
+      } else if (err instanceof Error && err.message) {
+        message = err.message;
       }
+
+      setError(message);
     } finally {
       setSubmitting(false);
     }
