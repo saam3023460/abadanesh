@@ -2,7 +2,8 @@ import { act, cleanup, renderHook, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import client from "../api/client";
 import type { User } from "../api/auth";
-import { AuthProvider, useAuth } from "../auth/AuthContext";
+import { AuthProvider } from "../auth/AuthContext";
+import { useAuth } from "../auth/useAuth";
 import { getToken } from "../auth/tokenStorage";
 
 const profile: User = {
